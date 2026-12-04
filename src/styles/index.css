@@ -1,0 +1,104 @@
+﻿
+@import "tailwindcss";
+
+/* =========================================
+   STYLUS TECHNOLOGIES — GLOBAL STYLES
+========================================= */
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #171619;
+  background: #F7F4F1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Brand scrollbar colours */
+  scrollbar-color: #970019 #F7F4F1;
+  scrollbar-width: thin;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR — CHROME / EDGE / SAFARI
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F4F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #970019;
+  border: 2px solid #F7F4F1;
+  border-radius: 20px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #710014;
+}
+
+::-webkit-scrollbar-corner {
+  background: #F7F4F1;
+}
+
+/* =========================================
+   GENERAL ELEMENTS
+========================================= */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #970019;
+  color: #ffffff;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

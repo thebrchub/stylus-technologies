@@ -1,0 +1,186 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "./styles/animations.css";
+
+/* ========================================
+   STYLUS DESIGN SYSTEM
+======================================== */
+
+@theme {
+  --color-brand: #970019;
+  --color-brand-dark: #710014;
+  --color-brand-light: #B52B43;
+
+  --color-gold: #B88A4B;
+  --color-gold-light: #D3B17C;
+
+  --color-cream: #F7F4F1;
+  --color-charcoal: #171619;
+
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --breakpoint-xs: 375px;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+:root {
+  font-family: var(--font-body);
+  color: #171619;
+  background: #F7F4F1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent heading typography across the website */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: #C5AEB0 #F7F4F1;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #F7F4F1;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #970019;
+  color: #ffffff;
+}
+
+/* ========================================
+   LAYOUT UTILITIES
+======================================== */
+
+.container-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 640px) {
+  .container-main {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-main {
+    padding-inline: 60px;
+  }
+}
+
+.section-padding {
+  padding-block: 90px;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+/* Chrome, Edge and Safari */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F4F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5AEB0;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #970019;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Product catalogue independent scrollbar */
+.product-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(151, 0, 25, 0.3) transparent;
+}
+
+.product-scroll-area::-webkit-scrollbar {
+  width: 5px;
+}
+
+.product-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.product-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(151, 0, 25, 0.25);
+  border-radius: 999px;
+}
+
+.product-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(151, 0, 25, 0.55);
+}
