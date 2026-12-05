@@ -143,7 +143,6 @@ const approach = [
 export default function Industries() {
   return (
     <main className="bg-[#f8f6f3] text-[#19171a]">
-      {/* HERO */}
       <section className="relative isolate -mt-[95px] flex min-h-[650px] items-end overflow-hidden bg-[#171619] pt-[95px] text-white sm:min-h-[710px]">
         <div className="absolute inset-0 -z-20">
           <img
@@ -222,7 +221,6 @@ export default function Industries() {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
       <section className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="container-main grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
@@ -252,7 +250,6 @@ export default function Industries() {
         </div>
       </section>
 
-      {/* INDUSTRY GRID */}
       <section id="industries" className="relative bg-[#f3f0ec] py-20 sm:py-28">
         <div className="container-main">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -285,7 +282,6 @@ export default function Industries() {
                   transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_5px_25px_rgba(0,0,0,0.035)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(35,22,25,0.10)]"
                 >
-                  {/* INDUSTRY IMAGE */}
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#eae6df]">
                     <img
                       src={industry.image}
@@ -305,7 +301,6 @@ export default function Industries() {
                     </div>
                   </div>
 
-                  {/* INDUSTRY CONTENT */}
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
@@ -345,7 +340,6 @@ export default function Industries() {
         </div>
       </section>
 
-      {/* APPROACH */}
       <section className="relative overflow-hidden bg-[#171619] py-20 text-white sm:py-28">
         <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full border border-white/[0.05]" />
         <div className="pointer-events-none absolute -left-20 top-20 h-[350px] w-[350px] rounded-full border border-gold/10" />
@@ -407,7 +401,6 @@ export default function Industries() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-white py-20 sm:py-28">
         <div className="container-main">
           <div className="relative overflow-hidden rounded-3xl bg-[#f5f1eb] px-7 py-14 sm:px-12 sm:py-16 lg:px-16">

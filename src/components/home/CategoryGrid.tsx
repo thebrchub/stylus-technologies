@@ -59,7 +59,6 @@ export default function CategoryGrid() {
   return (
     <section className="bg-cream pt-12 pb-24 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32">
       <Container>
-        {/* Section introduction */}
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <SectionHeading
@@ -81,7 +80,6 @@ export default function CategoryGrid() {
           </Link>
         </div>
 
-        {/* Category cards */}
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {categories.map((category) => (
             <Link
@@ -89,7 +87,6 @@ export default function CategoryGrid() {
               to={`/products/${category.slug}`}
               className="group relative isolate block min-h-[360px] overflow-hidden rounded-2xl bg-charcoal shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl sm:min-h-[390px] lg:min-h-[420px]"
             >
-              {/* Category image */}
               <img
                 src={category.image}
                 alt={category.title}
@@ -97,11 +94,9 @@ export default function CategoryGrid() {
                 className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
 
-              {/* Image overlays */}
               <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/15 to-black/85" />
               <div className="absolute inset-0 -z-10 bg-brand/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-              {/* Card content */}
               <div className="flex h-full min-h-[360px] flex-col justify-between p-6 sm:min-h-[390px] sm:p-7 lg:min-h-[420px] lg:p-8">
                 <div className="flex items-start justify-between">
                   <span className="font-heading text-sm font-semibold tracking-[0.18em] text-gold-light">
@@ -137,7 +132,6 @@ export default function CategoryGrid() {
           ))}
         </div>
 
-        {/* Bottom note */}
         <div className="mt-10 flex flex-col gap-3 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-charcoal/55">
             Specialised sourcing for diverse industrial requirements.

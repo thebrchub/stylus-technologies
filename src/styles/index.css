@@ -1,9 +1,6 @@
 ﻿
 @import "tailwindcss";
 
-/* =========================================
-   STYLUS TECHNOLOGIES — GLOBAL STYLES
-========================================= */
 
 :root {
   font-family: "Inter", sans-serif;
@@ -14,7 +11,6 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Brand scrollbar colours */
   scrollbar-color: #970019 #F7F4F1;
   scrollbar-width: thin;
 }
@@ -34,9 +30,6 @@ body {
   min-height: 100vh;
 }
 
-/* =========================================
-   CUSTOM SCROLLBAR — CHROME / EDGE / SAFARI
-========================================= */
 
 ::-webkit-scrollbar {
   width: 9px;
@@ -62,9 +55,6 @@ body {
   background: #F7F4F1;
 }
 
-/* =========================================
-   GENERAL ELEMENTS
-========================================= */
 
 button,
 a {
@@ -85,9 +75,6 @@ img {
   color: #ffffff;
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   html {

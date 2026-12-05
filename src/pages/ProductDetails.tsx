@@ -106,7 +106,6 @@ export default function ProductDetails() {
 
   return (
     <main className="min-h-screen bg-[#f7f6f3]">
-      {/* Breadcrumb */}
       <div className="-mt-[95px] border-b border-black/5 bg-white pt-[95px]">
         <Container className="py-4">
           <nav
@@ -132,11 +131,9 @@ export default function ProductDetails() {
         </Container>
       </div>
 
-      {/* Main product hero */}
       <section className="overflow-hidden border-b border-black/5 bg-white">
         <Container className="py-16 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
-            {/* Product information */}
             <div className="order-2 lg:order-1">
               <Link
                 to="/products"
@@ -188,7 +185,6 @@ export default function ProductDetails() {
               </div>
             </div>
 
-            {/* Product images */}
             <div className="order-1 lg:order-2">
               <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-[26px] border border-black/5 bg-[#f5f4f1] p-5 sm:rounded-[32px] sm:p-9">
                 <div className="absolute left-5 top-5 z-10 rounded-full border border-white/80 bg-white/85 px-3.5 py-2 text-[9px] font-bold uppercase tracking-[0.17em] text-charcoal/65 shadow-sm backdrop-blur">
@@ -233,11 +229,9 @@ export default function ProductDetails() {
         </Container>
       </section>
 
-      {/* About and specifications */}
       <section className="border-y border-black/5 bg-white py-20 sm:py-24 lg:py-28">
         <Container>
           <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
-            {/* About this product */}
             <div className="flex min-h-[340px] flex-col rounded-2xl bg-[#f7f6f3] p-7 sm:p-9 lg:p-10">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
                 Product information
@@ -252,7 +246,6 @@ export default function ProductDetails() {
               </p>
             </div>
 
-            {/* Specifications */}
             {!!product.specifications?.length && (
               <div className="flex min-h-[340px] flex-col rounded-2xl border border-black/8 bg-[#faf9f6] p-7 sm:p-9 lg:p-10">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
@@ -283,7 +276,6 @@ export default function ProductDetails() {
             )}
           </div>
 
-          {/* Key features */}
           {!!product.features?.length && (
             <div className="mt-12 border-t border-black/5 pt-10">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
@@ -311,7 +303,6 @@ export default function ProductDetails() {
             </div>
           )}
 
-          {/* Applications */}
           {!!product.applications?.length && (
             <div className="mt-12 border-t border-black/5 pt-10">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
@@ -337,7 +328,6 @@ export default function ProductDetails() {
         </Container>
       </section>
 
-      {/* Enquiry CTA */}
       <section className="py-14 sm:py-20">
         <Container>
           <div className="relative overflow-hidden rounded-[26px] bg-[#211d1b] px-6 py-10 text-white sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-16">
@@ -373,7 +363,6 @@ export default function ProductDetails() {
         </Container>
       </section>
 
-      {/* Related products */}
       {!!related.length && (
         <section className="border-t border-black/5 bg-white py-14 sm:py-20">
           <Container>

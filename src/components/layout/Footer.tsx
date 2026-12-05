@@ -68,7 +68,6 @@ const handleSamePageClick = (href: string) => {
 };
   return (
     <footer className="footer-shell relative isolate overflow-hidden bg-[#111114] text-white">
-      {/* Atmospheric background details */}
       <div className="footer-ambient footer-ambient-one" />
       <div className="footer-ambient footer-ambient-two" />
       <div className="footer-line-pattern" />
@@ -76,7 +75,6 @@ const handleSamePageClick = (href: string) => {
       <Container>
         <div className="relative z-10 grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.35fr_0.8fr_1.15fr_1.2fr] lg:gap-12 lg:py-24">
 
-          {/* Company introduction */}
           <div>
             <Link
               to="/"
@@ -113,7 +111,6 @@ const handleSamePageClick = (href: string) => {
             </div>
           </div>
 
-          {/* Navigation */}
           <div>
             <FooterHeading>Useful Links</FooterHeading>
 
@@ -136,7 +133,6 @@ const handleSamePageClick = (href: string) => {
             </ul>
           </div>
 
-          {/* Product categories */}
           <div>
             <FooterHeading>Our Products</FooterHeading>
 
@@ -158,7 +154,6 @@ const handleSamePageClick = (href: string) => {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <FooterHeading>Contact Us</FooterHeading>
 
@@ -214,7 +209,6 @@ const handleSamePageClick = (href: string) => {
         </div>
       </Container>
 
-      {/* Bottom bar */}
       <div className="relative z-10 border-t border-white/10 bg-[#1B1D25]">
         <Container>
           <div className="flex flex-col gap-4 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">

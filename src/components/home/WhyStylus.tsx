@@ -46,10 +46,8 @@ export default function WhyChooseUs() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
 
-          {/* Left editorial panel */}
           <div className="relative flex min-h-[470px] flex-col justify-between overflow-hidden rounded-[2rem] bg-brand-dark p-8 text-white sm:p-11 lg:min-h-[610px] lg:p-12">
 
-            {/* Decorative background detail */}
             <div className="pointer-events-none absolute -right-28 -top-24 h-80 w-80 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-12 -top-10 h-48 w-48 rounded-full border border-gold/20" />
             <div className="pointer-events-none absolute bottom-20 right-0 h-px w-2/3 bg-white/10" />
@@ -99,7 +97,6 @@ export default function WhyChooseUs() {
             </span>
           </div>
 
-          {/* Right advantage list */}
           <div className="flex flex-col justify-center">
             <div className="mb-8">
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">

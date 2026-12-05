@@ -6,7 +6,6 @@ import Container from "../common/Container";
 export default function Hero() {
   return (
     <section className="relative isolate -mt-[95px] flex min-h-[775px] overflow-hidden bg-[#211d1b] pt-[95px] text-white sm:-mt-[95px] sm:pt-[95px] lg:min-h-[855px]">
-      {/* Full-bleed industrial photograph */}
       <div className="absolute inset-0 -z-20">
         <img
           src="/hero.png"
@@ -15,16 +14,13 @@ export default function Hero() {
         />
       </div>
 
-      {/* Cinematic overlays */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#171619]/95 via-[#171619]/75 to-[#171619]/20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#171619]/65 via-transparent to-[#171619]/20" />
 
       <Container className="relative flex w-full flex-col justify-between py-16 sm:py-20 lg:py-24">
 
-        {/* Main editorial content */}
        <div className="max-w-5xl py-0 lg:py-0">
 
-          {/* Brand tagline */}
           <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-10 bg-gold" />
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light sm:text-sm">
@@ -74,7 +70,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Editorial footer */}
         <div className="flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/55">
             Stylus Technologies

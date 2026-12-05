@@ -53,7 +53,6 @@ export default function Products() {
     const slug = categoryIdToSlug[categoryId];
     setSearchParams(slug ? { category: slug } : {});
 
-    // Reset the right-side product scroll area when switching categories
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -68,7 +67,6 @@ export default function Products() {
 
   return (
     <main className="min-h-screen bg-[#f7f6f3]">
-      {/* HERO SECTION */}
       <section className="relative isolate -mt-[95px] flex min-h-[420px] items-center overflow-hidden bg-[#171619] pt-[95px] text-white lg:min-h-[470px]">
         <div
           className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
@@ -118,11 +116,9 @@ export default function Products() {
         </Container>
       </section>
 
-      {/* PRODUCT CATALOGUE */}
       <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-start gap-7 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
-            {/* LEFT STICKY CATEGORY SIDEBAR - NO SCROLLBAR */}
             <aside className="self-start rounded-2xl border border-black/5 bg-white p-5 shadow-[0_8px_35px_rgba(0,0,0,0.035)] sm:p-6 lg:sticky lg:top-28">
               <div className="mb-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
@@ -187,9 +183,7 @@ export default function Products() {
               </div>
             </aside>
 
-            {/* RIGHT PRODUCT AREA */}
             <div className="min-w-0">
-              {/* Catalogue heading */}
               <div className="mb-7 flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-black/5 bg-white p-5 sm:p-7">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
@@ -211,7 +205,6 @@ export default function Products() {
                 </div>
               </div>
 
-              {/* Scrollable Product Grid */}
               <div
                 ref={scrollContainerRef}
                 className="product-scroll-area lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2"

@@ -21,8 +21,6 @@ import { Link } from "react-router-dom";
 import Container from "../components/common/Container";
 import SectionHeading from "../components/common/SectionHeading";
 
-// Experience starts at 25 years in 2026.
-// The value increases automatically every January 1.
 const EXPERIENCE_START_YEAR = 2026;
 const EXPERIENCE_START_VALUE = 25;
 
@@ -179,7 +177,6 @@ export default function About() {
   return (
     <main className="overflow-x-clip bg-white text-charcoal">
 
-      {/* HERO */}
       <section className="relative isolate -mt-[95px] flex min-h-[650px] overflow-hidden bg-[#171619] pt-[95px] text-white sm:-mt-[95px] sm:pt-[95px] lg:min-h-[720px]">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -243,7 +240,6 @@ export default function About() {
         <div className="pointer-events-none absolute bottom-0 right-0 hidden h-72 w-72 translate-x-1/3 translate-y-1/3 rounded-full border border-white/10 lg:block" />
       </section>
 
-      {/* INTRODUCTION / OUR STORY */}
       <section id="our-story" className="relative py-20 sm:py-28 lg:py-32">
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
@@ -333,7 +329,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* EXPERIENCE STATEMENT */}
       <section className="relative overflow-hidden bg-charcoal py-20 sm:py-24">
         <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full border border-gold/10" />
         <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-gold/10" />
@@ -380,7 +375,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* INDUSTRIES WE SERVE */}
       <section className="bg-cream py-20 sm:py-28">
         <Container>
           <motion.div
@@ -444,7 +438,6 @@ export default function About() {
             })}
           </div>
 
-          {/* EXPLORE ALL INDUSTRIES LINK */}
 <div className="mt-12 flex justify-center">
   <Link
     to="/industries"
@@ -460,7 +453,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* LEADERSHIP */}
       <section className="bg-white py-20 sm:py-28">
         <Container>
           <motion.div
@@ -530,7 +522,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* OUR TEAM */}
       <section className="bg-cream py-20 sm:py-28">
         <Container>
           <motion.div
@@ -584,7 +575,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* VISION / MISSION / COMMITMENT */}
       <section className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-cream blur-3xl" />
 
@@ -647,7 +637,6 @@ export default function About() {
         </Container>
       </section>
 
-      {/* CLOSING CTA */}
       <section className="relative overflow-hidden bg-brand py-20 sm:py-24">
         <div className="pointer-events-none absolute -right-20 -top-40 h-96 w-96 rounded-full border border-white/10" />
         <div className="pointer-events-none absolute -right-10 -top-32 h-72 w-72 rounded-full border border-white/10" />

@@ -408,7 +408,6 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Close open menus after route changes.
   useEffect(() => {
     setMobileOpen(false);
     setProductsOpen(false);
@@ -419,9 +418,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <Container>
           <div className="relative mx-auto max-w-[1380px]">
-            {/* Floating navbar */}
             <div className="relative z-20 flex min-h-[76px] items-center justify-between gap-4 rounded-full border border-white/70 bg-[#fffefa]/95 px-5 shadow-[0_8px_35px_rgba(30,20,15,0.09)] backdrop-blur-xl sm:px-8">
-              {/* Logo + Company Name */}
               <Link
                 to="/"
                 onClick={closeMenu}
@@ -442,7 +439,6 @@ export default function Navbar() {
                 </span>
               </Link>
 
-              {/* Desktop navigation */}
               <nav className="hidden items-center gap-8 lg:flex">
                 {links.slice(0, 2).map((link) => (
                   <Link
@@ -460,7 +456,6 @@ export default function Navbar() {
                   </Link>
                 ))}
 
-                {/* Desktop Products link + hover mega menu */}
                 <div
                   className="relative"
                   onMouseEnter={() => setProductsOpen(true)}
@@ -548,7 +543,6 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              {/* Desktop enquiry trigger */}
               <button
                 type="button"
                 onClick={openEnquiry}
@@ -558,7 +552,6 @@ export default function Navbar() {
                 <ArrowUpRight size={16} />
               </button>
 
-              {/* Mobile toggle */}
               <button
                 type="button"
                 onClick={toggleMobile}
@@ -588,7 +581,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Animated mobile navigation */}
             <div
               id="mobile-navigation"
               aria-hidden={!mobileOpen}
@@ -628,7 +620,6 @@ export default function Navbar() {
                       </Link>
                     ))}
 
-                    {/* Mobile Products accordion */}
                     <div className="border-b border-charcoal/5">
                       <button
                         type="button"
@@ -647,7 +638,6 @@ export default function Navbar() {
                         />
                       </button>
 
-                      {/* Direct link to the complete product catalogue */}
                       <div className="pb-3">
                         <Link
                           to="/products"
@@ -701,7 +691,6 @@ export default function Navbar() {
                       </Link>
                     ))}
 
-                    {/* Mobile enquiry trigger */}
                     <button
                       type="button"
                       onClick={openEnquiry}

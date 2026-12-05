@@ -2,9 +2,6 @@
 @import "tailwindcss";
 @import "./styles/animations.css";
 
-/* ========================================
-   STYLUS DESIGN SYSTEM
-======================================== */
 
 @theme {
   --color-brand: #970019;
@@ -23,9 +20,6 @@
   --breakpoint-xs: 375px;
 }
 
-/* ========================================
-   GLOBAL RESET
-======================================== */
 
 :root {
   font-family: var(--font-body);
@@ -37,7 +31,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Consistent heading typography across the website */
 h1,
 h2,
 h3,
@@ -93,9 +86,6 @@ img {
   color: #ffffff;
 }
 
-/* ========================================
-   LAYOUT UTILITIES
-======================================== */
 
 .container-main {
   width: 100%;
@@ -120,11 +110,7 @@ img {
   padding-block: 90px;
 }
 
-/* ========================================
-   CUSTOM SCROLLBAR
-======================================== */
 
-/* Chrome, Edge and Safari */
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -144,9 +130,6 @@ img {
   background: #970019;
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -162,7 +145,6 @@ img {
   }
 }
 
-/* Product catalogue independent scrollbar */
 .product-scroll-area {
   scrollbar-width: thin;
   scrollbar-color: rgba(151, 0, 25, 0.3) transparent;

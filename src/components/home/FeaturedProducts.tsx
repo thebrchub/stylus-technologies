@@ -58,7 +58,6 @@ export default function FeaturedProducts() {
   return (
     <section className="overflow-hidden bg-charcoal py-24 text-white sm:py-28 lg:py-32">
       <Container>
-        {/* Section introduction */}
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="mb-5 flex items-center gap-3">
@@ -91,7 +90,6 @@ export default function FeaturedProducts() {
           </Link>
         </div>
 
-        {/* Product range cards */}
         <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-16">
           {products.map((product) => (
             <Link
@@ -99,7 +97,6 @@ export default function FeaturedProducts() {
               to={`/products?category=${product.slug}`}
               className="group flex flex-col items-center text-center"
             >
-              {/* Product image */}
               <div className="relative flex aspect-square w-full max-w-[190px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] p-2 transition-all duration-500 group-hover:border-gold/70 group-hover:bg-white/[0.08]">
                 <div className="h-full w-full overflow-hidden rounded-full bg-white">
                   <img
@@ -115,7 +112,6 @@ export default function FeaturedProducts() {
                 </span>
               </div>
 
-              {/* Product title and count */}
               <div className="mt-6 flex min-h-[66px] flex-col items-center justify-start">
                 <h3 className="max-w-[220px] font-heading text-base font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-gold sm:text-lg">
                   {product.name}
@@ -135,7 +131,6 @@ export default function FeaturedProducts() {
           ))}
         </div>
 
-        {/* Bottom enquiry strip */}
         <div className="mt-20 flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-heading text-lg font-semibold text-white">

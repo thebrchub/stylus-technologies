@@ -201,7 +201,6 @@ export default function ClientsSection() {
   return (
     <section className="relative overflow-hidden bg-cream py-24 sm:py-28 lg:py-32">
       <Container>
-        {/* Section heading */}
         <div className="flex flex-col gap-5 border-b border-charcoal/10 pb-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <SectionHeading
@@ -216,7 +215,6 @@ export default function ClientsSection() {
           </span>
         </div>
 
-        {/* Layout selector */}
 <div className="mt-10">
   <div className="mb-4 flex justify-end">
     <button
@@ -310,7 +308,6 @@ export default function ClientsSection() {
   )}
 </div>
 
-        {/* Layout preview */}
         <div className="mt-10">
           {activeLayout === "muted" && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -402,7 +399,6 @@ export default function ClientsSection() {
           )}
         </div>
 
-        {/* Section footer */}
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-7 text-charcoal/60">
             Every relationship represents a commitment to understanding
@@ -415,7 +411,6 @@ export default function ClientsSection() {
         </div>
       </Container>
 
-      {/* Infinite slider animation */}
       <style>{`
         .marquee-track {
           animation: clients-marquee 55s linear infinite;

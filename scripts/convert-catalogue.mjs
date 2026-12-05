@@ -59,7 +59,6 @@ function getCategory(record) {
   const slug = slugFromUrl(record.url).toLowerCase();
   const title = clean(record.title).toLowerCase();
 
-  // The old Stanley listing contains some Dewalt products.
   if (
     record.category === "stanley-hand-tools" &&
     (slug.startsWith("dewalt-") || title.includes("dewalt"))
@@ -100,7 +99,6 @@ function getProductDescription(record) {
     section = section.slice(0, Math.min(...endPositions));
   }
 
-  // Remove specification values already represented separately.
   for (const spec of record.specifications ?? []) {
     section = section.replace(
       new RegExp(

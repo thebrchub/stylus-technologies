@@ -44,7 +44,6 @@ function AnimatedRoutes() {
   useLayoutEffect(() => {
     const storageKey = `scroll-position:${location.pathname}`;
 
-    // Restore saved position after a refresh.
     const savedPosition = sessionStorage.getItem(storageKey);
 
     if (savedPosition !== null) {
@@ -55,7 +54,6 @@ function AnimatedRoutes() {
       window.scrollTo(0, 0);
     }
 
-    // Save the current position before leaving or refreshing.
     const saveScrollPosition = () => {
       sessionStorage.setItem(
         storageKey,

@@ -31,7 +31,6 @@ export default function AboutPreview() {
     <section className="relative overflow-hidden bg-[#F7F4F1] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
 
       <Container>
-        {/* Section introduction */}
         <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
 
           <div className="relative">
@@ -75,7 +74,6 @@ export default function AboutPreview() {
             </Link>
           </div>
 
-          {/* Sourcing focus */}
           <div className="lg:pt-5">
 
             <div className="mb-8 flex items-center justify-between border-b border-charcoal/15 pb-5">
@@ -124,7 +122,6 @@ export default function AboutPreview() {
           </div>
         </div>
 
-        {/* Bottom brand statement */}
         <div className="mt-16 border-t border-charcoal/10 pt-8 sm:mt-20">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-2xl font-heading text-2xl font-medium leading-relaxed tracking-tight text-charcoal sm:text-3xl">

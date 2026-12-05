@@ -124,7 +124,6 @@ export default function Contact() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   
 
-  // Close the custom dropdown when clicking outside it.
   useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
       if (
@@ -186,10 +185,8 @@ export default function Contact() {
 
   return (
     <main className="relative -mt-[95px] overflow-hidden bg-white text-charcoal">
-      {/* HERO */}
 <section className="relative isolate flex min-h-[490px] items-center overflow-hidden bg-[#171619] pt-[95px] text-white lg:min-h-[550px]">
 
-  {/* Background image */}
   <div className="absolute inset-0 -z-20">
     <img
       src="/images/hero/contact.png"
@@ -199,13 +196,10 @@ export default function Contact() {
     />
   </div>
 
-  {/* Dark overlay for text readability */}
   <div className="absolute inset-0 -z-10 bg-[#171619]/75" />
 
-  {/* Brand gradient overlay */}
   <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#171619]/95 via-[#171619]/75 to-[#171619]/30" />
 
-  {/* Subtle gold accent */}
   <div className="pointer-events-none absolute inset-0 -z-10">
     <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
   </div>
@@ -251,7 +245,6 @@ export default function Contact() {
   </Container>
 </section>
 
-      {/* CONTACT INFORMATION */}
       <section className="relative py-20 sm:py-24 lg:py-28">
         <Container>
           <motion.div
@@ -334,7 +327,6 @@ export default function Contact() {
         </Container>
       </section>
 
-      {/* ENQUIRY FORM */}
       <section
         id="send-enquiry"
         className="relative overflow-hidden bg-cream py-20 sm:py-28"
@@ -344,7 +336,6 @@ export default function Contact() {
 
         <Container>
           <div className="relative grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            {/* Form introduction */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -396,7 +387,6 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            {/* Form */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -498,7 +488,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* CUSTOM PRODUCT CATEGORY DROPDOWN */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold">
                     What are you interested in? *
@@ -627,7 +616,6 @@ export default function Contact() {
         </Container>
       </section>
 
-      {/* OFFICE LOCATIONS + INTERACTIVE BRANCH SWITCHER */}
       <section
         id="locations"
         className="relative overflow-hidden bg-[#F7F4F1] py-20 sm:py-28"
@@ -660,7 +648,6 @@ export default function Contact() {
 
             <div className="mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-charcoal/10 bg-white shadow-[0_28px_90px_rgba(23,22,25,0.09)]">
               <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
-                {/* Branch selection and details */}
                 <div className="relative flex flex-col p-6 sm:p-9 lg:p-10">
                   <div className="flex items-center justify-between gap-4">
                     <div>
@@ -750,7 +737,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Animated map panel */}
                 <div className="relative min-h-[390px] bg-[#E9E5DF] p-2 sm:min-h-[520px] lg:min-h-full">
                   <motion.div
                     key={`map-${branches[activeBranch].id}`}
@@ -797,7 +783,6 @@ export default function Contact() {
         </Container>
       </section>
 
-      {/* CLOSING CTA */}
       <section className="relative isolate overflow-hidden bg-brand py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute -right-24 -top-44 h-[420px] w-[420px] rounded-full border border-white/10" />
         <div className="pointer-events-none absolute -right-12 -top-32 h-[320px] w-[320px] rounded-full border border-white/10" />
