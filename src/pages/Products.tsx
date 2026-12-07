@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -29,6 +30,8 @@ export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  const [productsScrolled, setProductsScrolled] = useState(false);
+
   const requestedSlug = searchParams.get("category");
 
   const getCategoryFromUrl = () => {
@@ -54,8 +57,19 @@ export default function Products() {
     setSearchParams(slug ? { category: slug } : {});
 
     if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      scrollContainerRef.current.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
     }
+
+    setProductsScrolled(false);
+  };
+
+  const handleProductsScroll = () => {
+    if (!scrollContainerRef.current) return;
+
+    setProductsScrolled(scrollContainerRef.current.scrollTop > 2);
   };
 
   const visibleProducts = products.filter(
@@ -67,6 +81,7 @@ export default function Products() {
 
   return (
     <main className="min-h-screen bg-[#f7f6f3]">
+      {/* HERO SECTION */}
       <section className="relative isolate -mt-[95px] flex min-h-[420px] items-center overflow-hidden bg-[#171619] pt-[95px] text-white lg:min-h-[470px]">
         <div
           className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
@@ -116,9 +131,12 @@ export default function Products() {
         </Container>
       </section>
 
+      {/* PRODUCT CATALOGUE */}
       <section className="py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-start gap-7 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
+
+            {/* CATEGORY SIDEBAR */}
             <aside className="self-start rounded-2xl border border-black/5 bg-white p-5 shadow-[0_8px_35px_rgba(0,0,0,0.035)] sm:p-6 lg:sticky lg:top-28">
               <div className="mb-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
@@ -147,21 +165,42 @@ export default function Products() {
                       type="button"
                       onClick={() => selectCategory(category.id)}
                       aria-pressed={active}
-                      className={`group flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-all duration-300 ${
-                        active
-                          ? "bg-[#f2d47f] text-charcoal shadow-sm"
-                          : "bg-[#f8f7f5] text-gray-700 hover:bg-[#f2eee7] hover:text-brand"
-                      }`}
+                      className={`
+                        group relative z-0 flex min-h-[52px] w-full
+                        items-center justify-between gap-3
+                        rounded-xl px-4 py-3 text-left text-sm font-medium
+                        transform-gpu transition-all duration-300
+                        ease-[cubic-bezier(0.22,1,0.36,1)]
+                        lg:hover:z-10
+                        lg:hover:translate-x-1.5
+                        lg:hover:-translate-y-0.5
+                        lg:hover:scale-[1.035]
+                        lg:hover:shadow-[0_12px_24px_rgba(30,20,15,0.12)]
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-brand/30
+                        focus-visible:ring-offset-2
+                        ${
+                          active
+                            ? "bg-[#f2d47f] text-charcoal shadow-sm lg:hover:bg-[#f5da91]"
+                            : "bg-[#f8f7f5] text-gray-700 hover:bg-[#f2eee7] hover:text-brand"
+                        }
+                      `}
                     >
-                      <span>{category.name}</span>
+                      <span className="transition-transform duration-300 lg:group-hover:translate-x-0.5">
+                        {category.name}
+                      </span>
 
                       <ArrowRight
-                        size={16}
-                        className={`shrink-0 transition-transform duration-200 ${
-                          active
-                            ? "text-charcoal"
-                            : "text-gray-400 group-hover:translate-x-1 group-hover:text-brand"
-                        }`}
+                        size={17}
+                        className={`
+                          shrink-0 transition-all duration-300 ease-out
+                          ${
+                            active
+                              ? "text-charcoal lg:group-hover:translate-x-1"
+                              : "text-gray-400 group-hover:text-brand lg:group-hover:translate-x-1.5"
+                          }
+                        `}
                       />
                     </button>
                   );
@@ -183,6 +222,7 @@ export default function Products() {
               </div>
             </aside>
 
+            {/* PRODUCT LISTING */}
             <div className="min-w-0">
               <div className="mb-7 flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-black/5 bg-white p-5 sm:p-7">
                 <div>
@@ -205,9 +245,23 @@ export default function Products() {
                 </div>
               </div>
 
+              {/* SCROLLABLE PRODUCTS CONTAINER */}
               <div
                 ref={scrollContainerRef}
-                className="product-scroll-area lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2"
+                onScroll={handleProductsScroll}
+                className={`
+                  product-scroll-area
+                  rounded-2xl border p-2
+                  transition-colors duration-300 ease-out
+                  lg:max-h-[calc(100vh-8rem)]
+                  lg:overflow-y-auto lg:pr-2
+                  ${
+                    productsScrolled
+                      ? "border-gold/35 bg-white/50 shadow-[0_8px_28px_rgba(30,20,15,0.045)]"
+                      : "border-transparent bg-transparent shadow-none"
+                  }
+                `}
+                style={{ scrollbarWidth: "thin" }}
               >
                 {visibleProducts.length ? (
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -284,6 +338,7 @@ export default function Products() {
                 )}
               </div>
             </div>
+
           </div>
         </Container>
       </section>

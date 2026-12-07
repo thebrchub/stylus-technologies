@@ -13,13 +13,13 @@ const products = [
   {
     name: "Dewalt Power Tools",
     count: 34,
-    image: "/images/products/dewalt.jpg",
+    image: "/images/products/dewalt.webp",
     slug: "dewalt-power-tools",
   },
   {
     name: "BLACK & DECKER Range",
     count: 9,
-    image: "/images/products/deker.jpg",
+    image: "/images/products/deker.avif",
     slug: "black-decker-range",
   },
   {
@@ -27,12 +27,6 @@ const products = [
     count: 0,
     image: "/images/products/cutter.jpg",
     slug: "diamond-coated-cutters",
-  },
-  {
-    name: "Other Specialties",
-    count: 3,
-    image: "/images/products/fastners.jpg",
-    slug: "other-specialties",
   },
   {
     name: "Tapes",
@@ -43,15 +37,21 @@ const products = [
   {
     name: "Clean Room Applications",
     count: 10,
-    image: "/images/products/clean-room.jpg",
+    image: "/images/products/clean-room.avif",
     slug: "clean-room-applications",
   },
   {
     name: "Autoclave Application",
     count: 6,
-    image: "/images/products/autoclave.jpg",
+    image: "/images/products/autoclave.webp",
     slug: "autoclave-application",
   },
+    {
+    name: "Other Specialties",
+    count: 3,
+    image: "/images/products/fastners.avif",
+    slug: "other-specialties",
+  }
 ];
 
 export default function FeaturedProducts() {

@@ -1,6 +1,6 @@
 
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, createSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -98,7 +98,13 @@ export default function ProductDetails() {
     )
     .slice(0, 3);
 
-  const enquiryUrl = `/contact?product=${encodeURIComponent(product.name)}`;
+  const enquiryUrl = {
+    pathname: "/contact",
+    search: `?${createSearchParams({
+      products: product.name,
+    }).toString()}`,
+    hash: "contact-form",
+  };
 
   const gallery = product.gallery?.length
     ? product.gallery

@@ -1,5 +1,12 @@
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
 import {
   ArrowDownRight,
@@ -13,7 +20,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from "lucide-react";
 import Container from "../components/common/Container";
 
@@ -29,24 +35,27 @@ const contactDetails = {
 
 const branches = [
   {
-  id: "branch-01",
-  name: "Branch 01",
-  title: "Yelahanka New Town",
-  area: "KHB Colony · 5th Phase",
-  address: contactDetails.address,
-  mapQuery:
-    "Stylus Technologies, 39/3, SHIG B Kapila, Yelahanka 5th Phase, KHB Colony, Bengaluru, Karnataka 560064",
-  directionsUrl:
-    "https://www.google.com/maps/place/Stylus+Technologies/data=!4m2!3m1!1s0x0:0xeb5171cd502bf2f7?sa=X&ved=1t:2428&ictx=111",
-},
+    id: "branch-01",
+    name: "Branch 01",
+    title: "Yelahanka New Town",
+    area: "KHB Colony · 5th Phase",
+    address: contactDetails.address,
+    mapQuery:
+      "Stylus Technologies, 39/3, SHIG B Kapila, Yelahanka 5th Phase, KHB Colony, Bengaluru, Karnataka 560064",
+    directionsUrl:
+      "https://www.google.com/maps/place/Stylus+Technologies/data=!4m2!3m1!1s0x0:0xeb5171cd502bf2f7?sa=X&ved=1t:2428&ictx=111",
+  },
   {
     id: "branch-02",
     name: "Branch 02",
     title: "RWF West Colony",
     area: "Yelahanka New Town",
-    address: "4H5J+84R, RWF West Colony, Yelahanka New Town, Bengaluru, Karnataka 560064, India",
-    mapQuery: "4H5J+84R, RWF West Colony, Yelahanka New Town, Bengaluru, Karnataka 560064, India",
-    directionsUrl: "https://www.google.com/maps/place/Stylus+office+2/data=!4m2!3m1!1s0x0:0x1fb1a65e1c446b97?sa=X&ved=1t:2428&hl=en-US&ictx=111",
+    address:
+      "4H5J+84R, RWF West Colony, Yelahanka New Town, Bengaluru, Karnataka 560064, India",
+    mapQuery:
+      "4H5J+84R, RWF West Colony, Yelahanka New Town, Bengaluru, Karnataka 560064, India",
+    directionsUrl:
+      "https://www.google.com/maps/place/Stylus+office+2/data=!4m2!3m1!1s0x0:0x1fb1a65e1c446b97?sa=X&ved=1t:2428&hl=en-US&ictx=111",
   },
 ];
 
@@ -103,7 +112,7 @@ type EnquiryForm = {
   company: string;
   email: string;
   phone: string;
-  interest: string;
+  interests: string[];
   message: string;
 };
 
@@ -112,18 +121,46 @@ const initialForm: EnquiryForm = {
   company: "",
   email: "",
   phone: "",
-  interest: "",
+  interests: [],
   message: "",
 };
 
 export default function Contact() {
-  const [form, setForm] = useState<EnquiryForm>(initialForm);
+  const [searchParams] = useSearchParams();
+
+  const [form, setForm] = useState<EnquiryForm>(() => ({
+  ...initialForm,
+  interests: searchParams.getAll("products").filter(Boolean),
+}));
+
   const [interestOpen, setInterestOpen] = useState(false);
   const [interestError, setInterestError] = useState(false);
   const [activeBranch, setActiveBranch] = useState(0);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  
+  const [submissionNotice, setSubmissionNotice] = useState(false);
 
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+// Update preselected products if the URL query changes.
+// Automatically preselect products passed through the URL.
+useEffect(() => {
+  const selectedProducts = searchParams
+    .getAll("products")
+    .filter(Boolean);
+
+  if (selectedProducts.length > 0) {
+    setForm((previous) => ({
+      ...previous,
+      interests: [
+        ...new Set([
+          ...previous.interests,
+          ...selectedProducts,
+        ]),
+      ],
+    }));
+  }
+}, [searchParams]);
+
+  // Close the dropdown when clicking outside it.
   useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
       if (
@@ -145,106 +182,116 @@ export default function Contact() {
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const { name, value } = event.target;
-    setForm((previous) => ({ ...previous, [name]: value }));
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setSubmissionNotice(false);
   }
 
   function handleInterestSelect(option: string) {
-    setForm((previous) => ({ ...previous, interest: option }));
-    setInterestOpen(false);
+    setForm((previous) => {
+      const alreadySelected = previous.interests.includes(option);
+
+      return {
+        ...previous,
+        interests: alreadySelected
+          ? previous.interests.filter((item) => item !== option)
+          : [...previous.interests, option],
+      };
+    });
+
     setInterestError(false);
+    setSubmissionNotice(false);
   }
+
+  // Include individually selected products alongside standard categories.
+const availableInterestOptions = [
+  ...new Set([
+    ...form.interests,
+    ...interestOptions,
+  ]),
+];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!form.interest) {
+    if (form.interests.length === 0) {
       setInterestError(true);
       setInterestOpen(true);
       return;
     }
 
-    const message = [
-      "Hello Stylus Technologies,",
-      "",
-      "I would like to make an enquiry.",
-      "",
-      `Name: ${form.name}`,
-      `Company: ${form.company || "Not provided"}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone}`,
-      `Requirement: ${form.interest}`,
-      "",
-      "Message:",
-      form.message,
-    ].join("\n");
-
-    const whatsappUrl = `https://wa.me/919449503261?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    // Backend integration will be added later.
+    // Do not display a success message or claim that the enquiry was sent.
+    setSubmissionNotice(true);
   }
 
   return (
     <main className="relative -mt-[95px] overflow-hidden bg-white text-charcoal">
-<section className="relative isolate flex min-h-[490px] items-center overflow-hidden bg-[#171619] pt-[95px] text-white lg:min-h-[550px]">
-
-  <div className="absolute inset-0 -z-20">
-    <img
-      src="/images/hero/contact.png"
-      alt=""
-      aria-hidden="true"
-      className="h-full w-full object-cover object-center"
-    />
-  </div>
-
-  <div className="absolute inset-0 -z-10 bg-[#171619]/75" />
-
-  <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#171619]/95 via-[#171619]/75 to-[#171619]/30" />
-
-  <div className="pointer-events-none absolute inset-0 -z-10">
-    <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
-  </div>
-
-  <Container>
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={fadeUp}
-      className="relative z-10 max-w-4xl py-20 sm:py-24"
-    >
-      <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-light">
-        <span className="h-px w-10 bg-gold" />
-        Contact Stylus
-      </div>
-
-      <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[76px]">
-        Let's talk about
-        <span className="block text-gold-light">
-          what your industry needs.
-        </span>
-      </h1>
-
-      <div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
-        <p className="max-w-xl text-sm leading-8 text-white/75 sm:text-base">
-          Whether you have a specific product requirement or need help
-          identifying the right sourcing solution, our team is ready
-          to hear from you.
-        </p>
-
-        <a
-          href="#send-enquiry"
-          className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-3 text-sm font-semibold text-white transition hover:text-gold-light"
-        >
-          Send an enquiry
-          <ArrowDownRight
-            size={18}
-            className="transition-transform group-hover:translate-x-1 group-hover:translate-y-1"
+      {/* HERO */}
+      <section className="relative isolate flex min-h-[490px] items-center overflow-hidden bg-[#171619] pt-[95px] text-white lg:min-h-[550px]">
+        <div className="absolute inset-0 -z-20">
+          <img
+            src="/images/hero/contact.png"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
           />
-        </a>
-      </div>
-    </motion.div>
-  </Container>
-</section>
+        </div>
 
+        <div className="absolute inset-0 -z-10 bg-[#171619]/75" />
+
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#171619]/95 via-[#171619]/75 to-[#171619]/30" />
+
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
+        </div>
+
+        <Container>
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            className="relative z-10 max-w-4xl py-20 sm:py-24"
+          >
+            <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-light">
+              <span className="h-px w-10 bg-gold" />
+              Contact Stylus
+            </div>
+
+            <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[76px]">
+              Let's talk about
+              <span className="block text-gold-light">
+                what your industry needs.
+              </span>
+            </h1>
+
+            <div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-xl text-sm leading-8 text-white/75 sm:text-base">
+                Whether you have a specific product requirement or need help
+                identifying the right sourcing solution, our team is ready
+                to hear from you.
+              </p>
+
+              <a
+                href="#contact-form"
+                className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-3 text-sm font-semibold text-white transition hover:text-gold-light"
+              >
+                Send an enquiry
+                <ArrowDownRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1 group-hover:translate-y-1"
+                />
+              </a>
+            </div>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* CONTACT OPTIONS */}
       <section className="relative py-20 sm:py-24 lg:py-28">
         <Container>
           <motion.div
@@ -327,9 +374,10 @@ export default function Contact() {
         </Container>
       </section>
 
+      {/* ENQUIRY FORM */}
       <section
-        id="send-enquiry"
-        className="relative overflow-hidden bg-cream py-20 sm:py-28"
+        id="contact-form"
+        className="relative scroll-mt-28 overflow-hidden bg-cream py-20 sm:py-28"
       >
         <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full border border-gold/15" />
         <div className="pointer-events-none absolute -right-20 top-20 h-[350px] w-[350px] rounded-full border border-brand/10" />
@@ -366,8 +414,8 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold">Direct communication</p>
                     <p className="mt-1 text-sm leading-6 text-charcoal/55">
-                      Your enquiry will be prepared as a WhatsApp message
-                      to our team.
+                      Our team is available to discuss your requirements and
+                      help identify suitable products.
                     </p>
                   </div>
                 </div>
@@ -488,6 +536,7 @@ export default function Contact() {
                   </div>
                 </div>
 
+                {/* MULTI-SELECT PRODUCT CATEGORIES */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold">
                     What are you interested in? *
@@ -500,7 +549,7 @@ export default function Contact() {
                       aria-expanded={interestOpen}
                       aria-invalid={interestError}
                       onClick={() => setInterestOpen((previous) => !previous)}
-                      className={`flex w-full items-center justify-between rounded-lg border bg-white px-4 py-3.5 text-left text-sm outline-none transition-all duration-200 ${
+                      className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3.5 text-left text-sm outline-none transition-all ${
                         interestError
                           ? "border-red-500 ring-2 ring-red-500/10"
                           : interestOpen
@@ -510,12 +559,14 @@ export default function Contact() {
                     >
                       <span
                         className={
-                          form.interest
+                          form.interests.length > 0
                             ? "font-medium text-charcoal"
                             : "text-charcoal/45"
                         }
                       >
-                        {form.interest || "Select a product category"}
+                        {form.interests.length > 0
+                          ? `${form.interests.length} option${form.interests.length > 1 ? "s" : ""} selected`
+                          : "Select one or more product categories"}
                       </span>
 
                       <ChevronDown
@@ -532,15 +583,16 @@ export default function Contact() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.18 }}
                         role="listbox"
+                        aria-multiselectable="true"
                         aria-label="Product categories"
-                        className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-xl border border-charcoal/10 bg-white p-2 shadow-[0_18px_50px_rgba(23,22,25,0.14)]"
+                        className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-y-auto rounded-xl border border-charcoal/10 bg-white p-2 shadow-[0_18px_50px_rgba(23,22,25,0.14)]"
                       >
                         <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal/40">
-                          Select a category
+                          Select all that apply
                         </p>
 
-                        {interestOptions.map((option) => {
-                          const selected = form.interest === option;
+                        {availableInterestOptions.map((option) => {
+                          const selected = form.interests.includes(option);
 
                           return (
                             <button
@@ -549,19 +601,23 @@ export default function Contact() {
                               role="option"
                               aria-selected={selected}
                               onClick={() => handleInterestSelect(option)}
-                              className={`flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm transition-colors duration-200 ${
+                              className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-sm transition-colors duration-200 ${
                                 selected
                                   ? "bg-brand/5 font-semibold text-brand"
                                   : "text-charcoal/75 hover:bg-cream hover:text-brand"
                               }`}
                             >
                               <span>{option}</span>
-                              {selected && (
-                                <Check
-                                  size={17}
-                                  className="shrink-0 text-brand"
-                                />
-                              )}
+
+                              <span
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                                  selected
+                                    ? "border-brand bg-brand text-white"
+                                    : "border-charcoal/25"
+                                }`}
+                              >
+                                {selected && <Check size={13} />}
+                              </span>
                             </button>
                           );
                         })}
@@ -569,9 +625,31 @@ export default function Contact() {
                     )}
                   </div>
 
+                  {form.interests.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {form.interests.map((interest) => (
+                        <span
+                          key={interest}
+                          className="inline-flex items-center gap-2 rounded-full bg-brand/5 px-3 py-1.5 text-xs font-medium text-brand"
+                        >
+                          {interest}
+
+                          <button
+                            type="button"
+                            aria-label={`Remove ${interest}`}
+                            onClick={() => handleInterestSelect(interest)}
+                            className="text-brand/60 transition hover:text-brand"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {interestError && (
                     <p className="mt-2 text-xs font-medium text-red-600">
-                      Please select a product category before submitting.
+                      Please select at least one category.
                     </p>
                   )}
                 </div>
@@ -599,16 +677,28 @@ export default function Contact() {
                   type="submit"
                   className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-brand px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-brand-dark sm:w-auto"
                 >
-                  Send enquiry via WhatsApp
-                  <Send
+                  Review enquiry
+                  <ArrowUpRight
                     size={17}
-                    className="transition-transform group-hover:translate-x-1"
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                   />
                 </button>
 
+                {submissionNotice && (
+                  <p
+                    role="status"
+                    className="rounded-xl border border-gold/30 bg-cream px-4 py-3 text-sm leading-6 text-charcoal/70"
+                  >
+                    Your details have been filled in, but online enquiry
+                    submission is not connected yet. Your information has not
+                    been sent. Please contact us directly by phone or email
+                    until the enquiry system is enabled.
+                  </p>
+                )}
+
                 <p className="text-xs leading-6 text-charcoal/45">
-                  Selecting this button opens WhatsApp with your enquiry
-                  details. You can review and send the message there.
+                  Our online enquiry system is being prepared. You can contact
+                  our team directly by phone or email in the meantime.
                 </p>
               </form>
             </motion.div>
@@ -616,9 +706,10 @@ export default function Contact() {
         </Container>
       </section>
 
+      {/* OFFICE LOCATIONS + GOOGLE MAP */}
       <section
         id="locations"
-        className="relative overflow-hidden bg-[#F7F4F1] py-20 sm:py-28"
+        className="relative scroll-mt-28 overflow-hidden bg-[#F7F4F1] py-20 sm:py-28"
       >
         <div className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full border border-gold/15" />
         <div className="pointer-events-none absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full border border-brand/10" />
@@ -637,7 +728,9 @@ export default function Contact() {
               </p>
               <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
                 Two locations.
-                <span className="block text-brand">One trusted connection.</span>
+                <span className="block text-brand">
+                  One trusted connection.
+                </span>
               </h2>
               <p className="mt-5 text-sm leading-8 text-charcoal/60 sm:text-base">
                 Choose a Stylus Technologies branch to view its address and
@@ -663,7 +756,11 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="mt-7 grid grid-cols-2 rounded-full bg-[#F4F1ED] p-1.5" role="tablist" aria-label="Stylus branch locations">
+                  <div
+                    className="mt-7 grid grid-cols-2 rounded-full bg-[#F4F1ED] p-1.5"
+                    role="tablist"
+                    aria-label="Stylus branch locations"
+                  >
                     {branches.map((branch, index) => (
                       <button
                         key={branch.id}
@@ -724,7 +821,10 @@ export default function Contact() {
                       className="group mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-brand px-6 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_12px_28px_rgba(151,0,25,0.2)] sm:w-auto"
                     >
                       Get directions
-                      <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight
+                        size={17}
+                        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
                     </a>
                   </motion.div>
 
@@ -757,6 +857,7 @@ export default function Contact() {
                       className="h-full min-h-[390px] w-full sm:min-h-[520px]"
                     />
                   </motion.div>
+
                   <div className="pointer-events-none absolute right-6 top-6 z-10 rounded-full border border-white/70 bg-white/90 px-4 py-2 shadow-lg backdrop-blur-md">
                     <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal">
                       <MapPin size={13} className="text-brand" />
@@ -783,6 +884,7 @@ export default function Contact() {
         </Container>
       </section>
 
+      {/* FINAL CTA */}
       <section className="relative isolate overflow-hidden bg-brand py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute -right-24 -top-44 h-[420px] w-[420px] rounded-full border border-white/10" />
         <div className="pointer-events-none absolute -right-12 -top-32 h-[320px] w-[320px] rounded-full border border-white/10" />
